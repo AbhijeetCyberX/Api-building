@@ -1,0 +1,21 @@
+@host = http://localhost:3000
+
+### the home route: plain text
+GET {{host}}/
+
+### Every books as JSON
+GET {{host}}/api/books
+
+
+### Only fiction books, as json 
+GET {{host}}/api/books?genre=fiction
+
+### Only books that are the out on Loan as json 
+GET {{host}}/api/books?onLoan=true
+
+
+### get one book by id
+GET {{host}}/api/books/1
+
+### book not found (404)
+GET {{host}}/api/books/99
