@@ -1,19 +1,19 @@
 @host = http://localhost:3000
-
-### Get all books
+### Get all books (200 OK)
 GET {{host}}/api/books
 
-### Filter books by genre
+### Filter books by genre (200 OK)
 GET {{host}}/api/books?genre=fiction
 
-### Filter books by onLoan status
-GET{{host}}/api/books?onLoan=true
+### Filter books by onLoan status (200 OK)
+GET {{host}}/api/books?onLoan=true
 
-### Get one book by ID (200)
+### Get one book by ID (200 OK)
 GET {{host}}/api/books/1
 
-### Book not found (404)
+### Book not found (404 Not Found)
 GET {{host}}/api/books/99
+
 
 ### Add a new book (201 Created)
 POST {{host}}/api/books
@@ -26,6 +26,7 @@ Content-Type: application/json
   "year": 1925
 }
 
+
 ### Update a book partially (200 OK)
 PATCH {{host}}/api/books/1
 Content-Type: application/json
@@ -35,7 +36,8 @@ Content-Type: application/json
   "year": 1950
 }
 
-### Patch book not found (404)
+
+### Patch book not found (404 Not Found)
 PATCH {{host}}/api/books/99
 Content-Type: application/json
 
@@ -43,8 +45,10 @@ Content-Type: application/json
   "onLoan": true
 }
 
+
 ### Delete a book (204 No Content)
 DELETE {{host}}/api/books/1
 
-### Delete book not found (404)
-DELETE {{host}}/api/books/1
+
+### Delete book not found (404 Not Found)
+DELETE {{host}}/api/books/99
